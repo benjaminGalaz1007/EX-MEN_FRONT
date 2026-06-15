@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LicitaSeguro – Encuentra licitaciones públicas de Chile fácil y rápido." />
+  <title>LicitaSeguro – Licitaciones Públicas de Chile</title>
+
+ <!--conexiones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+ <!--barra de top (discapacidad y adaptabilidad) -->
+  <div class="topbar" role="banner" aria-label="Información institucional y controles de accesibilidad">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+        <span class="d-none d-md-inline">
+          <i class="bi bi-shield-check me-1" aria-hidden="true"></i>Portal de acceso a licitaciones públicas · Chile
+        </span>
+        <span class="d-inline d-md-none">
+          <i class="bi bi-shield-check me-1" aria-hidden="true"></i>LicitaSeguro
+        </span>
+
+        <div class="d-flex align-items-center flex-wrap gap-2">
+        <!--TOP BAR CON BOTONES DE DISCAPACIDAD Y MODO OSCURO-->
+          <div class="topbar-ctrl-group" role="group" aria-label="Tamaño de fuente">
+            <button class="topbar-ctrl" id="ctrl-font-dec"
+                    aria-label="Reducir tamaño de fuente" title="Reducir fuente">
+              <span class="font-btn-sm" aria-hidden="true">A</span>
+              <i class="bi bi-dash" aria-hidden="true"></i>
+            </button>
+            <span class="font-level-badge" id="font-level-badge"
+                  aria-live="polite" aria-label="Tamaño de fuente actual: normal">A</span>
+            <button class="topbar-ctrl" id="ctrl-font-inc"
+                    aria-label="Aumentar tamaño de fuente" title="Aumentar fuente">
+              <span class="font-btn-lg" aria-hidden="true">A</span>
+              <i class="bi bi-plus" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <span class="separator" aria-hidden="true">|</span>
+
+          <button class="topbar-ctrl topbar-ctrl--wide" id="ctrl-dark"
+                  aria-label="Activar modo nocturno" aria-pressed="false" title="Modo nocturno">
+            <i class="bi bi-moon-fill" aria-hidden="true"></i>
+            <span class="d-none d-sm-inline">Nocturno</span>
+          </button>
+
+          <span class="separator" aria-hidden="true">|</span>
+
+          <button class="topbar-ctrl topbar-ctrl--wide" id="ctrl-reset"
+                  aria-label="Restablecer configuración de accesibilidad" title="Restablecer todo">
+            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+            <span class="d-none d-sm-inline">Restablecer</span>
+          </button>
+
+          <span class="separator" aria-hidden="true">|</span>
+
+          <a href="#seccion-busqueda" aria-label="Ayuda">
+            <i class="bi bi-question-circle" aria-hidden="true"></i>
+            <span class="d-none d-lg-inline"> Ayuda</span>
+          </a>
+          <span class="separator" aria-hidden="true">|</span>
+          <a href="#" aria-label="Ingresar">
+            <i class="bi bi-person-circle" aria-hidden="true"></i>
+            <span class="d-none d-lg-inline"> Ingresar</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+   <!--Barra navegación y redireccionamientos -->
+  <nav class="navbar navbar-lc navbar-expand-lg sticky-top" role="navigation" aria-label="Menú principal">
+    <div class="container">
+
+      <a class="navbar-brand p-0" href="#seccion-hero" aria-label="LicitaSeguro – volver al inicio">
+        <div class="logo-wrap">
+          <div class="logo-icon" aria-hidden="true"><i class="bi bi-shield-check"></i></div>
+          <div>
+            <div class="logo-name">LicitaSeguro</div>
+            <div class="logo-tag">Licitaciones Públicas</div>
+          </div>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navPrincipal"
+              aria-controls="navPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <i class="bi bi-list fs-4" aria-hidden="true"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navPrincipal">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1" role="menubar">
+          <li class="nav-item" role="none">
+            <a class="nav-link active" href="#seccion-hero" role="menuitem" aria-current="page" data-nav>
+              <i class="bi bi-house-fill me-1" aria-hidden="true"></i>Inicio
+            </a>
+          </li>
+          <li class="nav-item" role="none">
+            <a class="nav-link" href="#seccion-recientes" role="menuitem" data-nav>
+              <i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>Licitaciones
+            </a>
+          </li>
+          <li class="nav-item" role="none">
+            <a class="nav-link" href="#seccion-busqueda" role="menuitem" data-nav>
+              <i class="bi bi-zoom-in me-1" aria-hidden="true"></i>Búsqueda
+            </a>
+          </li>
+          <li class="nav-item" role="none">
+            <a class="nav-link" href="#seccion-busqueda" role="menuitem" data-nav data-activate-tab="proveedor">
+              <i class="bi bi-building me-1" aria-hidden="true"></i>Proveedores
+            </a>
+          </li>
+          <li class="nav-item ms-lg-2" role="none">
+            <a class="nav-link btn-navbar" href="#seccion-busqueda" role="menuitem" data-nav>
+              <i class="bi bi-search me-1" aria-hidden="true"></i>Buscar ahora
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
+ <!--CONTENIDO PRINCIPAL PÁGINA (Descripcion y última publicaciones) -->
+    <section id="seccion-hero" class="hero" aria-labelledby="hero-h1">
+      <div class="container">
+        <div class="row align-items-center g-5">
+
+          <div class="col-lg-6">
+            <div class="hero-pill">
+              <span class="dot" aria-hidden="true"></span>
+              Datos en vivo desde Mercado Público
+            </div>
+            <h1 id="hero-h1">
+              Encuentra <em>licitaciones públicas</em> de Chile sin complicaciones
+            </h1>
+            <p class="hero-desc">
+              Buscamos, filtramos y mostramos las oportunidades del Estado chileno
+              para que tú solo te preocupes de participar.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#seccion-recientes" class="btn-hero-p" data-nav>
+                <i class="bi bi-search" aria-hidden="true"></i> Ver licitaciones
+              </a>
+              <a href="#seccion-busqueda" class="btn-hero-s" data-nav data-activate-tab="proveedor">
+                <i class="bi bi-building" aria-hidden="true"></i> Buscar proveedor
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5 offset-lg-1 d-none d-lg-block">
+            <div class="hero-float-card" role="img" aria-label="Vista previa de licitaciones recientes">
+              <span class="hfc-badge"><i class="bi bi-lightning-fill me-1" aria-hidden="true"></i>Últimas publicadas hoy</span>
+
+              <a href="#seccion-recientes" class="hero-lic-row" data-nav aria-label="Ver licitación de equipamiento computacional">
+                <span class="hlr-num">750-123</span>
+                <div class="flex-grow-1">
+                  <div class="hlr-title">Equipamiento computacional hospitales regionales</div>
+                  <div class="hlr-org">Ministerio de Salud</div>
+                </div>
+                <span class="hlr-badge activa">Activa</span>
+              </a>
+
+              <a href="#seccion-recientes" class="hero-lic-row" data-nav aria-label="Ver licitación de mantención planta">
+                <span class="hlr-num">1234-56</span>
+                <div class="flex-grow-1">
+                  <div class="hlr-title">Mantención planta tratamiento de aguas</div>
+                  <div class="hlr-org">Municipalidad de Santiago</div>
+                </div>
+                <span class="hlr-badge pub">Publicada</span>
+              </a>
+
+              <a href="#seccion-recientes" class="hero-lic-row" data-nav aria-label="Ver licitación de consultoría">
+                <span class="hlr-num">3312-89</span>
+                <div class="flex-grow-1">
+                  <div class="hlr-title">Consultoría diseño curricular docente</div>
+                  <div class="hlr-org">Ministerio de Educación</div>
+                </div>
+                <span class="hlr-badge activa">Activa</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+     <!--Estadisticas de datos de página (animadas) -->
+    <section id="seccion-stats" class="stats-strip" aria-label="Estadísticas del portal">
+      <div class="container">
+        <div class="d-flex justify-content-around flex-wrap">
+          <div class="stat-box">
+            <div class="stat-num"><span class="prefix">+</span><span data-count="12400">0</span></div>
+            <div class="stat-lbl">Licitaciones activas</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num"><span class="prefix">+</span><span data-count="850">0</span></div>
+            <div class="stat-lbl">Organismos públicos</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num"><span class="prefix">+</span><span data-count="94000">0</span></div>
+            <div class="stat-lbl">Proveedores</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num"><span data-count="24" data-suffix=" h">0</span></div>
+            <div class="stat-lbl">Actualización</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+     <!--BÚSQUEDA Y FORMULARIO RUT Y PROOVEDORES-->
+    <section id="seccion-busqueda" class="search-section" aria-labelledby="busqueda-titulo">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+
+            <div class="text-center mb-2">
+              <span class="chip-title"><i class="bi bi-lightning-fill" aria-hidden="true"></i> Búsqueda rápida</span>
+            </div>
+            <h2 class="sec-title text-center" id="busqueda-titulo">¿Qué estás <span>buscando</span> hoy?</h2>
+            <p class="sec-sub text-center">Filtra licitaciones por fecha y estado, o busca un proveedor directo por RUT.</p>
+
+            <div class="search-box">
+
+              <div class="search-tabs-custom" role="tablist" aria-label="Tipo de búsqueda">
+                <button class="stab-btn active" id="tab-lic"
+                        data-tab="licitaciones" role="tab"
+                        aria-selected="true" aria-controls="panel-lic">
+                  <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Licitaciones
+                </button>
+                <button class="stab-btn" id="tab-prov"
+                        data-tab="proveedor" role="tab"
+                        aria-selected="false" aria-controls="panel-prov">
+                  <i class="bi bi-person-badge" aria-hidden="true"></i> Proveedor por RUT
+                </button>
+              </div>
+
+              <div id="panel-lic" class="stab-panel" data-panel="licitaciones"
+                   role="tabpanel" aria-labelledby="tab-lic">
+                <form id="form-licitaciones" novalidate aria-label="Búsqueda de licitaciones">
+                  <div class="row g-3 align-items-end">
+
+                    <div class="col-sm-6 col-lg-3">
+                      <label class="lc-label" for="f-fecha">
+                        <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>Fecha
+                      </label>
+                      <input type="text" id="f-fecha" name="fecha" class="lc-input"
+                             placeholder="14062025" maxlength="8"
+                             inputmode="numeric" autocomplete="off"
+                             aria-describedby="hint-fecha err-fecha" />
+                      <div id="hint-fecha" class="lc-hint">Solo números · Formato: DDMMAAAA</div>
+                      <div id="err-fecha" class="lc-error" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                      <label class="lc-label" for="f-estado">
+                        <i class="bi bi-flag me-1" aria-hidden="true"></i>Estado
+                      </label>
+                      <select id="f-estado" name="estado" class="lc-select" aria-label="Filtrar por estado">
+                        <option value="">Todos</option>
+                        <option value="publicada">Publicada</option>
+                        <option value="activa">Activa</option>
+                        <option value="cerrada">Cerrada</option>
+                        <option value="adjudicada">Adjudicada</option>
+                        <option value="desierta">Desierta</option>
+                      </select>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                      <label class="lc-label" for="f-ticket">
+                        <i class="bi bi-hash me-1" aria-hidden="true"></i>Ticket
+                        <span class="fw-normal text-muted" style="font-size:.7rem">(opcional)</span>
+                      </label>
+                      <input type="text" id="f-ticket" name="ticket" class="lc-input"
+                             placeholder="750-123-CM25" maxlength="20"
+                             autocomplete="off"
+                             aria-describedby="hint-ticket err-ticket" />
+                      <div id="hint-ticket" class="lc-hint">Solo letras, números y guiones</div>
+                      <div id="err-ticket" class="lc-error" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                      <div class="d-flex gap-2 mt-1">
+                        <button type="submit" class="btn-buscar-main">
+                          <i class="bi bi-search" aria-hidden="true"></i> Buscar
+                        </button>
+                        <button type="reset" class="btn-reset" aria-label="Limpiar filtros">
+                          <i class="bi bi-x-lg" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                  </div>
+                  <div class="api-loader mt-3" role="status" aria-label="Buscando licitaciones">
+                    <div class="spinner-lc" aria-hidden="true"></div>
+                    <p class="sec-sub">Consultando Mercado Público…</p>
+                  </div>
+                </form>
+              </div>
+
+              <div id="panel-prov" class="stab-panel" data-panel="proveedor"
+                   role="tabpanel" aria-labelledby="tab-prov" hidden>
+                <form id="form-proveedor" novalidate aria-label="Búsqueda de proveedor por RUT">
+                  <div class="row g-3 align-items-end">
+
+                    <div class="col-sm-7 col-lg-6">
+                      <label class="lc-label" for="f-rut">
+                        <i class="bi bi-person-badge me-1" aria-hidden="true"></i>RUT del proveedor
+                      </label>
+                      <input type="text" id="f-rut" name="rut" class="lc-input"
+                             placeholder="12.345.678-9" maxlength="12"
+                             autocomplete="off" spellcheck="false"
+                             aria-describedby="hint-rut err-rut rut-indicator" />
+                      <div id="hint-rut" class="lc-hint">Solo números y K · Se formatea automático</div>
+                      <div id="rut-indicator" class="rut-indicator" aria-hidden="true"></div>
+                      <div id="err-rut" class="lc-error" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <div class="col-sm-5 col-lg-4">
+                      <button type="submit" class="btn-buscar-main">
+                        <i class="bi bi-person-badge" aria-hidden="true"></i> Buscar proveedor
+                      </button>
+                    </div>
+
+                  </div>
+                  <div class="api-loader mt-3" role="status" aria-label="Buscando proveedor">
+                    <div class="spinner-lc" aria-hidden="true"></div>
+                    <p class="sec-sub">Consultando datos del proveedor…</p>
+                  </div>
+                </form>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+     <!--Servicios y cards -->
+    <section id="seccion-modulos" class="modules-section" aria-labelledby="modulos-titulo">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="chip-title"><i class="bi bi-grid-fill" aria-hidden="true"></i> Servicios</span>
+          <h2 class="sec-title" id="modulos-titulo">Todo lo que <span>necesitas</span> en un lugar</h2>
+          <p class="sec-sub">Cuatro módulos simples para que encuentres lo que buscas sin vueltas.</p>
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-sm-6 col-xl-3">
+            <article class="module-card mc-azul" aria-labelledby="mc-1">
+              <div class="mc-icon azul" aria-hidden="true"><i class="bi bi-list-ul"></i></div>
+              <h3 class="mc-title" id="mc-1">Listado de licitaciones</h3>
+              <p class="mc-desc">Navega el catálogo completo de licitaciones disponibles en Mercado Público, actualizado cada día.</p>
+              <a href="#seccion-recientes" class="mc-link" data-nav aria-label="Ver listado de licitaciones">
+                Explorar <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <article class="module-card mc-rojo" aria-labelledby="mc-2">
+              <div class="mc-icon rojo" aria-hidden="true"><i class="bi bi-funnel-fill"></i></div>
+              <h3 class="mc-title" id="mc-2">Filtros por fecha y estado</h3>
+              <p class="mc-desc">Filtra por fecha, estado o código de ticket para encontrar exactamente lo que buscas.</p>
+              <a href="#seccion-busqueda" class="mc-link" data-nav data-activate-tab="licitaciones" aria-label="Ir al buscador de licitaciones">
+                Filtrar <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <article class="module-card mc-verde" aria-labelledby="mc-3">
+              <div class="mc-icon verde" aria-hidden="true"><i class="bi bi-file-earmark-magnify"></i></div>
+              <h3 class="mc-title" id="mc-3">Detalle de licitación</h3>
+              <p class="mc-desc">Revisa bases, plazos, montos y documentos de cada licitación antes de participar.</p>
+              <a href="#seccion-busqueda" class="mc-link" data-nav data-activate-tab="licitaciones" aria-label="Buscar detalle de una licitación">
+                Ver detalle <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <article class="module-card mc-gold" aria-labelledby="mc-4">
+              <div class="mc-icon gold" aria-hidden="true"><i class="bi bi-person-lines-fill"></i></div>
+              <h3 class="mc-title" id="mc-4">Búsqueda de proveedores</h3>
+              <p class="mc-desc">Ingresa un RUT y obtén información del proveedor directo desde los datos de ChileCompra.</p>
+              <a href="#seccion-busqueda" class="mc-link" data-nav data-activate-tab="proveedor" aria-label="Buscar proveedor por RUT">
+                Buscar RUT <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+     <!--Licitaciones de la fecha -->
+    <section id="seccion-recientes" class="latest-section" aria-labelledby="recientes-titulo">
+      <div class="container">
+        <div class="row g-5">
+
+          <div class="col-lg-7">
+            <span class="chip-title"><i class="bi bi-clock-fill" aria-hidden="true"></i> Actualizadas hoy</span>
+            <h2 class="sec-title" id="recientes-titulo">Últimas <span>licitaciones</span> publicadas</h2>
+            <p class="sec-sub mb-4">Muestra representativa. Los datos provienen de la API de Mercado Público.</p>
+
+            <div role="list" aria-label="Licitaciones recientes">
+
+              <div class="lic-card" role="listitem"
+                   data-href="#seccion-busqueda" data-ticket="750-123-CM25" tabindex="0"
+                   aria-label="Licitación 750-123-CM25 – Ministerio de Salud – Activa. Presiona Enter para buscar.">
+                <span class="lic-ticket">750-123</span>
+                <div>
+                  <p class="lic-title">Adquisición de equipamiento computacional para hospitales regionales</p>
+                  <div class="lic-meta">
+                    <span><i class="bi bi-calendar3" aria-hidden="true"></i>10/06/2025</span>
+                    <span><i class="bi bi-building" aria-hidden="true"></i>Ministerio de Salud</span>
+                    <span class="badge-pill bp-activa">Activa</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lic-card" role="listitem"
+                   data-href="#seccion-busqueda" data-ticket="1234-56-L125" tabindex="0"
+                   aria-label="Licitación 1234-56-L125 – Municipalidad de Santiago – Publicada">
+                <span class="lic-ticket">1234-56</span>
+                <div>
+                  <p class="lic-title">Servicio de mantención planta de tratamiento de aguas residuales</p>
+                  <div class="lic-meta">
+                    <span><i class="bi bi-calendar3" aria-hidden="true"></i>09/06/2025</span>
+                    <span><i class="bi bi-building" aria-hidden="true"></i>Municipalidad de Santiago</span>
+                    <span class="badge-pill bp-publicada">Publicada</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lic-card" role="listitem"
+                   data-href="#seccion-busqueda" data-ticket="3312-89-O125" tabindex="0"
+                   aria-label="Licitación 3312-89-O125 – Ministerio de Educación – Cerrada">
+                <span class="lic-ticket">3312-89</span>
+                <div>
+                  <p class="lic-title">Consultoría en diseño curricular para programas de capacitación docente</p>
+                  <div class="lic-meta">
+                    <span><i class="bi bi-calendar3" aria-hidden="true"></i>08/06/2025</span>
+                    <span><i class="bi bi-building" aria-hidden="true"></i>Ministerio de Educación</span>
+                    <span class="badge-pill bp-cerrada">Cerrada</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lic-card" role="listitem"
+                   data-href="#seccion-busqueda" data-ticket="4501-11-CM25" tabindex="0"
+                   aria-label="Licitación 4501-11-CM25 – Contraloría General – Activa">
+                <span class="lic-ticket">4501-11</span>
+                <div>
+                  <p class="lic-title">Suministro de material de oficina y papelería para organismos públicos</p>
+                  <div class="lic-meta">
+                    <span><i class="bi bi-calendar3" aria-hidden="true"></i>07/06/2025</span>
+                    <span><i class="bi bi-building" aria-hidden="true"></i>Contraloría General</span>
+                    <span class="badge-pill bp-activa">Activa</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="mt-4">
+              <a href="#seccion-busqueda" class="btn-buscar-main d-inline-flex"
+                 style="width:auto; border-radius:50px; text-decoration:none;"
+                 data-nav data-activate-tab="licitaciones">
+                <i class="bi bi-arrow-right-circle" aria-hidden="true"></i>
+                Ver todas las licitaciones
+              </a>
+            </div>
+          </div>
+
+           <!--Funcionalidad página -->
+          <div class="col-lg-5">
+            <div class="howto-card">
+              <span class="chip-title"><i class="bi bi-question-circle-fill" aria-hidden="true"></i> ¿Cómo funciona?</span>
+              <h2 class="sec-title mb-4" id="howto-titulo">4 pasos y listo 👇</h2>
+
+              <div role="list" aria-labelledby="howto-titulo">
+                <div class="step-row" role="listitem">
+                  <div class="step-circle" aria-hidden="true">1</div>
+                  <div>
+                    <p class="step-label">Elige un módulo</p>
+                    <p class="step-detail">¿Buscas licitaciones o datos de un proveedor? Elige la pestaña.</p>
+                  </div>
+                </div>
+                <div class="step-row" role="listitem">
+                  <div class="step-circle" aria-hidden="true">2</div>
+                  <div>
+                    <p class="step-label">Aplica filtros</p>
+                    <p class="step-detail">Filtra por fecha, estado o ticket para resultados más precisos.</p>
+                  </div>
+                </div>
+                <div class="step-row" role="listitem">
+                  <div class="step-circle" aria-hidden="true">3</div>
+                  <div>
+                    <p class="step-label">Revisa el detalle</p>
+                    <p class="step-detail">Bases, plazos, montos y documentos al instante.</p>
+                  </div>
+                </div>
+                <div class="step-row" role="listitem">
+                  <div class="step-circle" aria-hidden="true">4</div>
+                  <div>
+                    <p class="step-label">Ve a Mercado Público</p>
+                    <p class="step-detail">Te redirigimos al portal oficial para que participes.</p>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#seccion-busqueda" class="btn-buscar-main d-inline-flex mt-3"
+                 style="width:auto; border-radius:50px; text-decoration:none;"
+                 data-nav>
+                <i class="bi bi-search" aria-hidden="true"></i>
+                Ir al buscador
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+     <!--pre-footer (Datos sobre página) -->
+    <section id="seccion-cta" class="cta-band" aria-labelledby="cta-titulo">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <h2 id="cta-titulo">El Estado publica miles de oportunidades cada mes 🇨🇱</h2>
+            <p>LicitaSeguro es una capa de acceso sobre los datos abiertos de Mercado Público, sin registro ni costos. Información transparente para todos.</p>
+            <div class="cta-checks">
+              <div class="cta-check"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Datos desde la API oficial de Mercado Público</div>
+              <div class="cta-check"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Sin registro — acceso público y gratuito</div>
+              <div class="cta-check"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Diseñado para pymes, personas y emprendedores</div>
+            </div>
+          </div>
+          <div class="col-lg-4 offset-lg-1 text-lg-end">
+            <a href="#seccion-busqueda" class="btn-cta-band" data-nav>
+              <i class="bi bi-rocket-takeoff-fill" aria-hidden="true"></i>
+              Empezar ahora
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo" aria-label="Pie de página">
+    <div class="container">
+      <div class="row g-4">
+        
+        <!--Datos de footer (Fuentes y objetivos) -->
+        <div class="col-lg-4">
+          <div class="footer-logo">
+            <div class="logo-icon" style="width:34px;height:34px;" aria-hidden="true">
+              <i class="bi bi-shield-check" style="font-size:.9rem;"></i>
+            </div>
+            <span class="footer-logo-name">LicitaSeguro</span>
+          </div>
+          <p class="footer-desc">Portal independiente de acceso a licitaciones públicas de Chile. Datos obtenidos
+             de Mercado Público y ChileCompra mediante sus APIs oficiales.</p>
+          <p class="footer-api">Fuente: <a href="https://api.mercadopublico.cl" target="_blank" rel="noopener noreferrer">api.mercadopublico.cl</a></p>
+        </div>
+
+         <!--Navegación footers -->
+        <div class="col-6 col-lg-2">
+          <h6>Módulos</h6>
+          <ul>
+            <li><a href="#seccion-hero" data-nav>Inicio</a></li>
+            <li><a href="#seccion-recientes" data-nav>Licitaciones</a></li>
+            <li><a href="#seccion-busqueda" data-nav>Búsqueda</a></li>
+            <li><a href="#seccion-busqueda" data-nav data-activate-tab="proveedor">Proveedores</a></li>
+          </ul>
+        </div>
+
+        <!--INFO -->
+        <div class="col-6 col-lg-2">
+          <h6>Información</h6>
+          <ul>
+            <li><a href="#seccion-hero" data-nav>¿Qué es esto?</a></li>
+            <li><a href="#seccion-busqueda" data-nav>Preguntas frecuentes</a></li>
+            <li><a href="#">Contáctanos</a></li>
+            <li><a href="#">Aviso legal</a></li>
+          </ul>
+        </div>
+
+         <!--Links reales datos en vivo -->
+        <div class="col-6 col-lg-2">
+          <h6>Recursos</h6>
+          <ul>
+            <li><a href="https://www.mercadopublico.cl" target="_blank" rel="noopener noreferrer">Mercado Público</a></li>
+            <li><a href="https://www.chilecompra.cl" target="_blank" rel="noopener noreferrer">ChileCompra</a></li>
+            <li><a href="https://datos-abiertos.chilecompra.cl" target="_blank" rel="noopener noreferrer">Datos Abiertos</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h6>Accesibilidad</h6>
+          <ul>
+            <li><a href="#">Declaración WCAG</a></li>
+            <li><a href="#">Tamaño de texto</a></li>
+            <li><a href="#">Mapa del sitio</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2025 LicitaSeguro · Todos los derechos reservados</span>
+        <div class="links">
+          <a href="#">Privacidad</a>
+          <a href="#">Términos</a>
+          <a href="#">Accesibilidad</a>
+        </div>
+      </div>
+    </div>
+    <span class="footer-rojo" aria-hidden="true"></span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
